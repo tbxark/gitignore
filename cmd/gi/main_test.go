@@ -59,6 +59,28 @@ func TestRunListsTags(t *testing.T) {
 	}
 }
 
+func TestRunPrintsVersion(t *testing.T) {
+	oldVersion := version
+	version = "test-version"
+	t.Cleanup(func() {
+		version = oldVersion
+	})
+
+	var stdout bytes.Buffer
+	var stderr bytes.Buffer
+
+	exitCode := run([]string{"--version"}, &stdout, &stderr)
+	if exitCode != 0 {
+		t.Fatalf("expected exit code 0, got %d with stderr %q", exitCode, stderr.String())
+	}
+	if stderr.Len() != 0 {
+		t.Fatalf("expected empty stderr, got %q", stderr.String())
+	}
+	if strings.TrimSpace(stdout.String()) != "test-version" {
+		t.Fatalf("expected version output, got %q", stdout.String())
+	}
+}
+
 func TestRunShowsUsageWithoutTags(t *testing.T) {
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer

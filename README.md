@@ -1,6 +1,6 @@
-# gitignore
+# gi
 
-Local `gitignore.io`-style generator written in Go.
+`gi` is a local `gitignore.io`-style generator written in Go.
 
 This project embeds a snapshot of gitignore templates from `assets/gitignore.json`
 and provides a small CLI named `gi` for merging templates locally, without any
@@ -16,10 +16,10 @@ rate for automated or repeated requests.
 This tool exists to avoid that problem entirely: it keeps the template dataset
 locally in the repository and generates merged `.gitignore` output offline.
 
-## Build
+## Install
 
 ```bash
-go build -o gi ./cmd/gi
+go install github.com/tbxark/gitignore/cmd/gi@latest
 ```
 
 ## Usage
@@ -27,19 +27,25 @@ go build -o gi ./cmd/gi
 Print one or more merged templates to standard output:
 
 ```bash
-./gi go,node
+gi go,node
 ```
 
 Tag matching is case-insensitive for both template `key` and `name`:
 
 ```bash
-./gi Go,Node
+gi Go,Node
 ```
 
 List all supported tags:
 
 ```bash
-./gi --tags
+gi --tags
+```
+
+Print the build version:
+
+```bash
+gi --version
 ```
 
 ## Behavior
